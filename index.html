@@ -26,7 +26,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .serif{font-family:var(--serif)}
 .eyebrow{font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;transition:transform 4s ease}
 .view{flex:1;min-height:0;display:none;padding:24px 32px;overflow:hidden}
 .view.on{display:flex}
 .top{position:absolute;top:16px;right:24px;display:flex;gap:10px;z-index:5}
@@ -75,11 +75,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .cd .ov b{font:500 52px/.9 var(--serif)}
 .cd .ov small{display:block;font-size:13px;opacity:.9;margin-top:2px}
 .sysgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px 18px}
-.sb{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
-.sb .t{display:flex;justify-content:space-between;font-size:14px;gap:8px}
-.sb .t b{font-weight:700;font-variant-numeric:tabular-nums}
-.sb .t span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb .bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.sb{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.sb .t{display:flex;justify-content:space-between;font-size:15px;gap:8px}
+.sb .t b{font-weight:800;font-variant-numeric:tabular-nums}
+.sb .t span{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb .bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
 .sb .bar i{display:block;height:100%;border-radius:999px}
 
 /* WEEK GRID */
@@ -91,13 +91,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .col.today{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 8%,var(--bg2))}
 .col .ch{text-align:center;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--line)}
-.col .ch .dow{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.col .ch .dow{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
 .col.today .ch .dow{color:var(--terra)}
-.col .ch .dn{font:500 22px/1 var(--serif)}
+.col .ch .dn{font:600 23px/1 var(--serif)}
 .col .evs{display:flex;flex-direction:column;gap:5px;overflow:hidden}
-.ch-item{border-left:3px solid var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 12%,transparent);border-radius:5px;padding:4px 6px;font-size:12px;line-height:1.25}
-.ch-item .tm{display:block;font-size:10px;color:var(--muted);font-weight:600}
-.ch-item b{font-weight:600}
+.ch-item{border-left:4px solid var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 16%,transparent);border-radius:5px;padding:5px 7px;font-size:13px;line-height:1.3}
+.ch-item .tm{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.ch-item b{font-weight:700}
 .col .none{color:var(--muted);opacity:.5;font-size:11px;text-align:center;margin-top:10px}
 
 /* nav */
@@ -294,6 +294,10 @@ function buildWeek(){
   </div>`).join("");
 }
 buildWeek();setInterval(buildWeek,3600000);
+
+/* anti-burn-in: nudge the whole layout a few px on a slow cycle so no pixel stays lit the same */
+const _shift=[[0,0],[4,3],[3,-4],[-3,4],[-4,-3],[2,-2],[-2,2]];let _si=0;
+setInterval(()=>{_si=(_si+1)%_shift.length;const a=$(".app");if(a)a.style.transform=`translate(${_shift[_si][0]}px,${_shift[_si][1]}px)`;},45000);
 
 /* nav */
 $$("#nav button").forEach(b=>b.onclick=()=>{

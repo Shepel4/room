@@ -243,11 +243,11 @@ function countdown(){
   $("#cdTo").textContent=days>0?"days to Michigan":"It's comp week";
 }
 countdown();setInterval(countdown,3600000);
-const fsae={overall:54,schedDelta:-9,sys:[{s:"Steering",p:83,d:3},{s:"Pedals",p:81,d:-5},{s:"Chassis",p:70,d:-7},{s:"DAQ",p:67},{s:"LV Wiring",p:63,d:-10},{s:"Tractive Battery",p:63,d:-10},{s:"Ergonomics",p:62,d:-18},{s:"Autonomous",p:61,d:-2},{s:"Brakes",p:56,d:-2},{s:"Wheel Assemblies",p:52,d:-20},{s:"Drivetrain",p:50,d:-9},{s:"HV & Controls",p:42,d:-25},{s:"Cooling",p:36,d:2},{s:"Aerodynamics",p:35,d:-10},{s:"Suspension",p:35,d:-12},{s:"Vehicle Dynamics",p:24,d:-4}]};
+const fsae={overall:53,schedDelta:-13,sys:[{s:"Steering",p:85,d:-1},{s:"Pedals",p:81,d:-8},{s:"Ergonomics",p:72,d:-5},{s:"Chassis",p:70,d:-18},{s:"DAQ",p:65,d:-4},{s:"Tractive Battery",p:63,d:-14},{s:"LV Wiring",p:63,d:-17},{s:"Autonomous",p:62,d:-9},{s:"Brakes",p:61,d:-4},{s:"Wheel Assemblies",p:52,d:-24},{s:"Drivetrain",p:50,d:-10},{s:"HV & Controls",p:42,d:-36},{s:"Suspension",p:37,d:-19},{s:"Cooling",p:36,d:-5},{s:"Aerodynamics",p:35,d:-22},{s:"Vehicle Dynamics",p:25,d:-8}]};
 $("#ovNum").textContent=fsae.overall+"%";
 const _sd=$("#ovSched");if(_sd)_sd.textContent=fsae.schedDelta<0?`${-fsae.schedDelta} pts behind schedule`:fsae.schedDelta>0?`${fsae.schedDelta} pts ahead`:"on schedule";
 const scol=p=>p>=66?"var(--sage)":p>=40?"var(--tan)":"var(--terra)";
-const dlab=d=>d==null?`<span style="color:var(--muted)">—</span>`:d>0?`<span style="color:var(--sage)">${d} pts ahead</span>`:d<0?`<span style="color:var(--terra)">${-d} pts behind</span>`:`on track`;
+const dlab=d=>d==null?`<span style="color:var(--muted)">—</span>`:d>0?`<span style="color:var(--sage)">${d} pts ahead</span>`:d>=-5?`<span style="color:var(--sage)">on track</span>`:d>=-15?`<span style="color:var(--tan)">${-d} pts behind</span>`:`<span style="color:var(--terra)">${-d} pts behind</span>`;
 $("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div><div class="st">${dlab(x.d)}</div></div>`).join("");
 
 /* WEEK AT A GLANCE — rolling 7 days from today */
@@ -301,6 +301,9 @@ function buildWeek(){
   </div>`).join("");
 }
 buildWeek();setInterval(buildWeek,3600000);
+
+/* auto-refresh the page every 15 min so pushed updates appear on their own, no re-cast needed */
+setTimeout(()=>location.reload(),900000);
 
 /* anti-burn-in: nudge the whole layout a few px on a slow cycle so no pixel stays lit the same */
 const _shift=[[0,0],[4,3],[3,-4],[-3,4],[-4,-3],[2,-2],[-2,2]];let _si=0;

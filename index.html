@@ -269,12 +269,17 @@ const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const daysTo=s=>Math.round((parse(s)-new Date(new Date().toDateString()))/86400000);
 
 /* theme */
+let sunTimes=null; // {rise,set} ISO local strings from Open-Meteo, Edmonton
 function applyTheme(){
   let t=store.get("theme","auto");
-  if(t==="auto"){const h=new Date().getHours();t=(h>=19||h<7)?"dark":"light";}
+  if(t==="auto"){
+    if(sunTimes){const now=new Date();t=(now<new Date(sunTimes.rise)||now>=new Date(sunTimes.set))?"dark":"light";}
+    else{const h=new Date().getHours();t=(h>=19||h<7)?"dark":"light";}
+  }
   document.documentElement.dataset.theme=t;
   $("#themeIco").innerHTML=`<use href="#${t==="dark"?"sun":"moon"}"/>`;
 }
+setInterval(applyTheme,600000); // re-check every 10 min so it flips at sunset without a reload
 $("#themeBtn").onclick=()=>{const c=document.documentElement.dataset.theme;store.set("theme",c==="dark"?"light":"dark");applyTheme();};
 applyTheme();
 
@@ -307,8 +312,9 @@ const WMO={0:["☀️","Clear"],1:["🌤️","Mostly clear"],2:["⛅","Partly cl
 function wmo(c){return WMO[c]||["·","—"]}
 async function loadWx(){
   try{
-    const u="https://api.open-meteo.com/v1/forecast?latitude=53.5461&longitude=-113.4938&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FEdmonton&forecast_days=4";
+    const u="https://api.open-meteo.com/v1/forecast?latitude=53.5461&longitude=-113.4938&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&timezone=America%2FEdmonton&forecast_days=4";
     const r=await fetch(u);const j=await r.json();const cw=wmo(j.current.weather_code);
+    if(j.daily&&j.daily.sunrise){sunTimes={rise:j.daily.sunrise[0],set:j.daily.sunset[0]};applyTheme();}
     $("#wxIco").textContent=cw[0];$("#wxTemp").textContent=Math.round(j.current.temperature_2m)+"°";
     $("#wxCond").textContent=cw[1];$("#wxFeels").textContent="Feels "+Math.round(j.current.apparent_temperature)+"°";
     $("#wxHiLo").innerHTML=`H ${Math.round(j.daily.temperature_2m_max[0])}°  <span class="lo">L ${Math.round(j.daily.temperature_2m_min[0])}°</span>`;

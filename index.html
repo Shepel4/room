@@ -37,18 +37,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 /* TODAY */
 #today{gap:32px}
 .clockcol{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.greet{font-size:20px;color:var(--muted);margin-bottom:2px}
-.clock{font:500 122px/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.greet{font-size:20px;color:var(--muted);margin-bottom:10px}
+.clock{font:500 118px/.95 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .clock .ampm{font-size:36px;color:var(--muted);margin-left:10px}
-.date{font-size:25px;margin-top:10px}
+.date{font-size:25px;margin-top:18px}
 .sec{display:flex;align-items:baseline;gap:12px;margin:20px 0 10px}
 .sec small{color:var(--muted);font-size:14px}
-.ondeck{display:flex;flex-direction:column;gap:9px;max-width:500px}
-.od{display:flex;align-items:center;gap:13px;font-size:17px}
-.od .dot{width:9px;height:9px;border-radius:50%;background:var(--sky);flex:none}
+.ondeck{display:flex;flex-direction:column;gap:13px;max-width:520px}
+.od{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600}
+.od .dot{width:12px;height:12px;border-radius:50%;background:var(--sky);flex:none}
 .od .dot.exam{background:var(--terra)}
-.od .when{margin-left:auto;font-size:15px;color:var(--muted);white-space:nowrap}
-.od .when.soon{color:var(--red);font-weight:700}
+.od .when{margin-left:auto;font-size:16px;color:var(--ink);font-weight:600;white-space:nowrap}
+.od .when.soon{color:var(--red);font-weight:800}
 .wx{width:290px;flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column}
 .wx .loc{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:15px}
 .wx .now{display:flex;align-items:center;gap:10px;margin-top:8px}
@@ -79,8 +79,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .sb .t{display:flex;justify-content:space-between;font-size:15px;gap:8px}
 .sb .t b{font-weight:800;font-variant-numeric:tabular-nums}
 .sb .t span{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sb .bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+.sb .bar{height:11px;border-radius:999px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
 .sb .bar i{display:block;height:100%;border-radius:999px}
+.sb .st{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
 /* WEEK GRID */
 #week{flex-direction:column;gap:12px}
@@ -140,7 +141,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
       <div class="lab">
         <span class="ev">UA-27 · Formula SAE Electric</span>
         <b id="cdTo">days to Michigan</b>
-        <small>Jun 15, 2027 · Michigan Int'l Speedway</small>
+        <small>Jun 1, 2027 · Michigan Int'l Speedway</small>
       </div>
       <div class="ov"><b id="ovNum">52%</b><small>overall build</small></div>
     </div>
@@ -233,15 +234,15 @@ loadWx();setInterval(loadWx,900000);
 
 /* Formula countdown + build progress (real, from UA-27 Gantt) */
 function countdown(){
-  const days=daysTo("2027-06-15");
+  const days=daysTo("2027-06-01");
   $("#cdNum").textContent=days>0?days:"🏁";
   $("#cdTo").textContent=days>0?"days to Michigan":"It's comp week";
 }
 countdown();setInterval(countdown,3600000);
-const fsae={overall:52,sys:[{s:"Steering",p:78},{s:"Pedals",p:76},{s:"DAQ",p:67},{s:"Tractive Battery",p:62},{s:"Autonomous",p:59},{s:"Chassis",p:55},{s:"Brakes",p:54},{s:"LV Wiring",p:51},{s:"Wheel Assemblies",p:49},{s:"Drivetrain",p:49},{s:"Cooling",p:44},{s:"Suspension",p:42},{s:"HV & Controls",p:42},{s:"Ergonomics",p:42},{s:"Vehicle Dynamics",p:30},{s:"Aerodynamics",p:28}]};
+const fsae={overall:52,sys:[{s:"Steering",p:78,st:"Design Binder V1"},{s:"Pedals",p:76,st:"Auxiliary components"},{s:"DAQ",p:67,st:"Identify sensor reqs"},{s:"Tractive Battery",p:62,st:"Capacity tests"},{s:"Autonomous",p:59,st:"Simulator"},{s:"Chassis",p:55,st:"Firewall modelling"},{s:"Brakes",p:54,st:"Brake dyno design"},{s:"LV Wiring",p:51,st:"Harness finalize"},{s:"Wheel Assemblies",p:49,st:"Wheel centre optim."},{s:"Drivetrain",p:49,st:"Halfshaft design"},{s:"Cooling",p:44,st:"End tank radiator"},{s:"Suspension",p:42,st:"Tabs welding"},{s:"HV & Controls",p:42,st:"Prelim HV design"},{s:"Ergonomics",p:42,st:"3D print seat mold"},{s:"Vehicle Dynamics",p:30,st:"VI-Grade model"},{s:"Aerodynamics",p:28,st:"Mounting design"}]};
 $("#ovNum").textContent=fsae.overall+"%";
 const scol=p=>p>=66?"var(--sage)":p>=40?"var(--tan)":"var(--terra)";
-$("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div></div>`).join("");
+$("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div>${x.st?`<div class="st">${x.st}</div>`:""}</div>`).join("");
 
 /* WEEK AT A GLANCE — rolling 7 days from today */
 const COLS={formula:"var(--terra)",school:"var(--sky)",guard:"var(--sage)",deadline:"var(--lav)",holiday:"var(--muted)"};

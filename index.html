@@ -49,19 +49,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .od .dot.exam{background:var(--terra)}
 .od .when{margin-left:auto;font-size:16px;color:var(--ink);font-weight:600;white-space:nowrap}
 .od .when.soon{color:var(--red);font-weight:800}
-.wx{width:290px;flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column}
-.wx .loc{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:15px}
-.wx .now{display:flex;align-items:center;gap:10px;margin-top:8px}
-.wx .temp{font:500 74px/.9 var(--serif);font-variant-numeric:tabular-nums}
-.wx .ico{font-size:50px;line-height:1}
-.wx .cond{font-size:18px;margin-top:2px}
-.wx .feels{font-size:14px;color:var(--muted);margin-top:3px}
-.wx .days{margin-top:auto;display:flex;justify-content:space-between;gap:6px;padding-top:16px;border-top:1px solid var(--line)}
+.wx{width:320px;flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.wx .loc{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:17px}
+.wx .now{display:flex;align-items:center;gap:14px;margin-top:10px}
+.wx .temp{font:500 92px/.9 var(--serif);font-variant-numeric:tabular-nums}
+.wx .ico{font-size:64px;line-height:1}
+.wx .cond{font-size:23px;font-weight:600;margin-top:6px}
+.wx .feels{font-size:17px;color:var(--muted);margin-top:4px}
+.wx .hilo{font-size:19px;font-weight:600;margin-top:6px}
+.wx .hilo .lo{color:var(--muted)}
+.wx .days{display:flex;justify-content:space-between;gap:8px;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
 .wx .d{text-align:center;flex:1}
-.wx .d .dn{font-size:13px;color:var(--muted);font-weight:600}
-.wx .d .de{font-size:25px;margin:4px 0}
-.wx .d .dt{font-size:14px;font-variant-numeric:tabular-nums}
-.wx .d .dt b{font-weight:700}.wx .d .dt span{color:var(--muted)}
+.wx .d .dn{font-size:15px;color:var(--muted);font-weight:700}
+.wx .d .de{font-size:38px;margin:6px 0}
+.wx .d .dt{font-size:18px;font-variant-numeric:tabular-nums}
+.wx .d .dt b{font-weight:800}.wx .d .dt span{color:var(--muted)}
 
 /* FORMULA */
 #formula{flex-direction:column;gap:14px}
@@ -81,25 +83,25 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .sb .t span{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb .bar{height:11px;border-radius:999px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
 .sb .bar i{display:block;height:100%;border-radius:999px}
-.sb .st{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sb .st{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
 /* WEEK GRID */
 #week{flex-direction:column;gap:12px}
 #week .wkhead{display:flex;align-items:baseline;gap:12px}
 #week .wkhead .eyebrow{font-size:13px}
 #week .wkhead small{color:var(--muted);font-size:14px}
-.grid7{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.col.today{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 8%,var(--bg2))}
-.col .ch{text-align:center;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--line)}
-.col .ch .dow{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.grid7{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 9px 12px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.col.today{border-color:var(--terra);border-width:2px;background:color-mix(in srgb,var(--terra) 9%,var(--bg2))}
+.col .ch{text-align:center;padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+.col .ch .dow{font-size:14px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
 .col.today .ch .dow{color:var(--terra)}
-.col .ch .dn{font:600 23px/1 var(--serif)}
-.col .evs{display:flex;flex-direction:column;gap:5px;overflow:hidden}
-.ch-item{border-left:4px solid var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 16%,transparent);border-radius:5px;padding:5px 7px;font-size:13px;line-height:1.3}
-.ch-item .tm{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.col .ch .dn{font:600 28px/1 var(--serif)}
+.col .evs{display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.ch-item{border-left:5px solid var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 18%,transparent);border-radius:6px;padding:6px 8px;font-size:14px;line-height:1.3}
+.ch-item .tm{display:block;font-size:12px;color:var(--muted);font-weight:700}
 .ch-item b{font-weight:700}
-.col .none{color:var(--muted);opacity:.5;font-size:11px;text-align:center;margin-top:10px}
+.col .none{color:var(--muted);opacity:.5;font-size:13px;text-align:center;margin-top:12px}
 
 /* nav */
 .nav{flex:none;height:76px;display:flex;background:var(--rail);border-top:1px solid var(--line)}
@@ -130,6 +132,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
       <div class="now"><span class="ico" id="wxIco">·</span><span class="temp" id="wxTemp">--</span></div>
       <div class="cond" id="wxCond">loading…</div>
       <div class="feels" id="wxFeels"></div>
+      <div class="hilo" id="wxHiLo"></div>
       <div class="days" id="wxDays"></div>
     </div>
   </section>
@@ -143,7 +146,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
         <b id="cdTo">days to Michigan</b>
         <small>Jun 1, 2027 · Michigan Int'l Speedway</small>
       </div>
-      <div class="ov"><b id="ovNum">52%</b><small>overall build</small></div>
+      <div class="ov"><b id="ovNum">52%</b><small>overall build</small><small id="ovSched" style="font-weight:700;margin-top:4px"></small></div>
     </div>
     <div class="sysgrid" id="sysgrid"></div>
   </section>
@@ -225,6 +228,7 @@ async function loadWx(){
     const r=await fetch(u);const j=await r.json();const cw=wmo(j.current.weather_code);
     $("#wxIco").textContent=cw[0];$("#wxTemp").textContent=Math.round(j.current.temperature_2m)+"°";
     $("#wxCond").textContent=cw[1];$("#wxFeels").textContent="Feels "+Math.round(j.current.apparent_temperature)+"°";
+    $("#wxHiLo").innerHTML=`H ${Math.round(j.daily.temperature_2m_max[0])}°  <span class="lo">L ${Math.round(j.daily.temperature_2m_min[0])}°</span>`;
     const names=j.daily.time.map(d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{weekday:"short"}));
     $("#wxDays").innerHTML=j.daily.time.slice(1,4).map((d,i)=>{const k=i+1,w=wmo(j.daily.weather_code[k]);
       return `<div class="d"><div class="dn">${names[k]}</div><div class="de">${w[0]}</div><div class="dt"><b>${Math.round(j.daily.temperature_2m_max[k])}°</b> <span>${Math.round(j.daily.temperature_2m_min[k])}°</span></div></div>`}).join("");
@@ -239,10 +243,12 @@ function countdown(){
   $("#cdTo").textContent=days>0?"days to Michigan":"It's comp week";
 }
 countdown();setInterval(countdown,3600000);
-const fsae={overall:52,sys:[{s:"Steering",p:78,st:"Design Binder V1"},{s:"Pedals",p:76,st:"Auxiliary components"},{s:"DAQ",p:67,st:"Identify sensor reqs"},{s:"Tractive Battery",p:62,st:"Capacity tests"},{s:"Autonomous",p:59,st:"Simulator"},{s:"Chassis",p:55,st:"Firewall modelling"},{s:"Brakes",p:54,st:"Brake dyno design"},{s:"LV Wiring",p:51,st:"Harness finalize"},{s:"Wheel Assemblies",p:49,st:"Wheel centre optim."},{s:"Drivetrain",p:49,st:"Halfshaft design"},{s:"Cooling",p:44,st:"End tank radiator"},{s:"Suspension",p:42,st:"Tabs welding"},{s:"HV & Controls",p:42,st:"Prelim HV design"},{s:"Ergonomics",p:42,st:"3D print seat mold"},{s:"Vehicle Dynamics",p:30,st:"VI-Grade model"},{s:"Aerodynamics",p:28,st:"Mounting design"}]};
+const fsae={overall:52,schedDelta:-14,sys:[{s:"Steering",p:78,d:4},{s:"Pedals",p:76,d:-16},{s:"DAQ",p:67,d:-5},{s:"Tractive Battery",p:62,d:-8},{s:"Autonomous",p:59,d:-8},{s:"Chassis",p:55,d:-20},{s:"Brakes",p:54,d:-5},{s:"LV Wiring",p:51,d:-21},{s:"Drivetrain",p:49,d:-13},{s:"Wheel Assemblies",p:49,d:-35},{s:"Cooling",p:44,d:3},{s:"Ergonomics",p:42,d:-13},{s:"HV & Controls",p:42,d:-46},{s:"Suspension",p:42,d:-20},{s:"Vehicle Dynamics",p:30,d:-6},{s:"Aerodynamics",p:28,d:-17}]};
 $("#ovNum").textContent=fsae.overall+"%";
+const _sd=$("#ovSched");if(_sd)_sd.textContent=fsae.schedDelta<0?`${-fsae.schedDelta}% behind schedule`:fsae.schedDelta>0?`${fsae.schedDelta}% ahead`:"on schedule";
 const scol=p=>p>=66?"var(--sage)":p>=40?"var(--tan)":"var(--terra)";
-$("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div>${x.st?`<div class="st">${x.st}</div>`:""}</div>`).join("");
+const dlab=d=>d>1?`<span style="color:var(--sage)">${d}% ahead</span>`:d<-1?`<span style="color:var(--terra)">${-d}% behind</span>`:`on track`;
+$("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div><div class="st">${dlab(x.d)}</div></div>`).join("");
 
 /* WEEK AT A GLANCE — rolling 7 days from today */
 const COLS={formula:"var(--terra)",school:"var(--sky)",guard:"var(--sage)",deadline:"var(--lav)",holiday:"var(--muted)"};

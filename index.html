@@ -171,14 +171,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .nav button span{font-size:13px;font-weight:600}
 .nav button.on{color:var(--terra)}
 .nav button:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.nav .themeNav{flex:0 0 70px;border-left:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top">
-    <button class="chip" id="themeBtn" aria-label="Toggle theme"><svg class="i" id="themeIco"></svg></button>
-  </div>
-
   <!-- TODAY -->
   <section class="view on" id="today">
     <div class="clockcol">
@@ -235,6 +232,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
     <button data-v="formula"><svg class="i"><use href="#flag"/></svg><span>Formula</span></button>
     <button data-v="week"><svg class="i"><use href="#cal"/></svg><span>Week</span></button>
     <button data-v="school"><svg class="i"><use href="#book"/></svg><span>School</span></button>
+    <button class="themeNav" id="themeBtn" aria-label="Toggle theme"><svg class="i" id="themeIco"></svg><span>Theme</span></button>
   </nav>
 </div>
 
@@ -487,8 +485,8 @@ const _shift=[[0,0],[4,3],[3,-4],[-3,4],[-4,-3],[2,-2],[-2,2]];let _si=0;
 setInterval(()=>{_si=(_si+1)%_shift.length;const a=$(".app");if(a)a.style.transform=`translate(${_shift[_si][0]}px,${_shift[_si][1]}px)`;},45000);
 
 /* nav */
-$$("#nav button").forEach(b=>b.onclick=()=>{
-  $$("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+$$("#nav button[data-v]").forEach(b=>b.onclick=()=>{
+  $$("#nav button[data-v]").forEach(x=>x.classList.remove("on"));b.classList.add("on");
   $$(".view").forEach(v=>v.classList.remove("on"));$("#"+b.dataset.v).classList.add("on");
   if(sheet.classList.contains("on"))sheet.classList.remove("on");
 });

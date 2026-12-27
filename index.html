@@ -243,11 +243,11 @@ function countdown(){
   $("#cdTo").textContent=days>0?"days to Michigan":"It's comp week";
 }
 countdown();setInterval(countdown,3600000);
-const fsae={overall:52,schedDelta:-14,sys:[{s:"Steering",p:78,d:4},{s:"Pedals",p:76,d:-16},{s:"DAQ",p:67,d:-5},{s:"Tractive Battery",p:62,d:-8},{s:"Autonomous",p:59,d:-8},{s:"Chassis",p:55,d:-20},{s:"Brakes",p:54,d:-5},{s:"LV Wiring",p:51,d:-21},{s:"Drivetrain",p:49,d:-13},{s:"Wheel Assemblies",p:49,d:-35},{s:"Cooling",p:44,d:3},{s:"Ergonomics",p:42,d:-13},{s:"HV & Controls",p:42,d:-46},{s:"Suspension",p:42,d:-20},{s:"Vehicle Dynamics",p:30,d:-6},{s:"Aerodynamics",p:28,d:-17}]};
+const fsae={overall:54,schedDelta:-9,sys:[{s:"Steering",p:83,d:3},{s:"Pedals",p:81,d:-5},{s:"Chassis",p:70,d:-7},{s:"DAQ",p:67},{s:"LV Wiring",p:63,d:-10},{s:"Tractive Battery",p:63,d:-10},{s:"Ergonomics",p:62,d:-18},{s:"Autonomous",p:61,d:-2},{s:"Brakes",p:56,d:-2},{s:"Wheel Assemblies",p:52,d:-20},{s:"Drivetrain",p:50,d:-9},{s:"HV & Controls",p:42,d:-25},{s:"Cooling",p:36,d:2},{s:"Aerodynamics",p:35,d:-10},{s:"Suspension",p:35,d:-12},{s:"Vehicle Dynamics",p:24,d:-4}]};
 $("#ovNum").textContent=fsae.overall+"%";
-const _sd=$("#ovSched");if(_sd)_sd.textContent=fsae.schedDelta<0?`${-fsae.schedDelta}% behind schedule`:fsae.schedDelta>0?`${fsae.schedDelta}% ahead`:"on schedule";
+const _sd=$("#ovSched");if(_sd)_sd.textContent=fsae.schedDelta<0?`${-fsae.schedDelta} pts behind schedule`:fsae.schedDelta>0?`${fsae.schedDelta} pts ahead`:"on schedule";
 const scol=p=>p>=66?"var(--sage)":p>=40?"var(--tan)":"var(--terra)";
-const dlab=d=>d>1?`<span style="color:var(--sage)">${d}% ahead</span>`:d<-1?`<span style="color:var(--terra)">${-d}% behind</span>`:`on track`;
+const dlab=d=>d==null?`<span style="color:var(--muted)">—</span>`:d>0?`<span style="color:var(--sage)">${d} pts ahead</span>`:d<0?`<span style="color:var(--terra)">${-d} pts behind</span>`:`on track`;
 $("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div><div class="st">${dlab(x.d)}</div></div>`).join("");
 
 /* WEEK AT A GLANCE — rolling 7 days from today */

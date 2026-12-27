@@ -416,6 +416,7 @@ const weekEvents=[
 ];
 const isoDay=dt=>((dt.getDay()+6)%7)+1;
 const t12=hm=>{let[h,m]=hm.split(":").map(Number);const ap=h>=12?"p":"a";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+ap};
+const mins=s=>{if(!s)return 1e9;const[h,m]=s.split(":").map(Number);return h*60+(m||0);}; // minutes since midnight for correct time ordering
 const isoStr=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
 let wkOffset=0;
 function buildWeek(){
@@ -428,7 +429,7 @@ function buildWeek(){
     let items=[];
     if(ds>=TERM.s&&ds<=TERM.e) classMeetings.filter(c=>c.days.includes(id)).forEach(c=>items.push({s:c.s,label:c.code,c:c.c}));
     weekEvents.filter(e=>e.d===ds).forEach(e=>items.push({s:e.s||"",label:e.label,c:COLS[e.type]}));
-    items.sort((a,b)=>(a.s||"zz").localeCompare(b.s||"zz"));
+    items.sort((a,b)=>mins(a.s)-mins(b.s));
     cols.push({dt,today:isoStr(dt)===isoStr(today0),items});
   }
   const last=cols[6].dt;

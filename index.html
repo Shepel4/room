@@ -497,8 +497,8 @@ function renderSchool(){
 }
 renderSchool();setInterval(renderSchool,3600000);
 
-/* auto-refresh the page every 15 min so pushed updates appear on their own, no re-cast needed */
-setTimeout(()=>location.reload(),900000);
+/* auto-refresh every 15 min, cache-busted so the Hub never serves a stale copy */
+setTimeout(()=>{const u=location.href.split("?")[0];location.replace(u+"?v="+Date.now());},900000);
 
 /* anti-burn-in: nudge the whole layout a few px on a slow cycle so no pixel stays lit the same */
 const _shift=[[0,0],[4,3],[3,-4],[-3,4],[-4,-3],[2,-2],[-2,2]];let _si=0;

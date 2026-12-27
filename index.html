@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Room Display</title>
+<meta name="claude:search" content="David's work/music room wall display for a Google Nest Hub. Live clock and Edmonton weather with upcoming CH E 445 assignments, a Formula tab with a countdown to the FSAE Electric competition and real UA-27 build progress by subsystem, a This Week tab for guard shifts and key dates, and touch tiles to his other dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2EEE6; --bg2:#FBF9F4; --line:#DDD5C7; --ink:#1E1D1B; --muted:#6E675C; --rail:#E8E2D6;
+  --terra:#DA7756; --sage:#8A9C72; --sand:#EAE0C9; --lav:#9B93E2; --tan:#D6A57F; --sky:#8FB0D8; --red:#9E2A16;
+  --serif:Newsreader,"Iowan Old Style",Georgia,serif; --sans:Figtree,"Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#1C1B19; --bg2:#262523; --line:#38352F; --ink:#F1ECE3; --muted:#A39C91; --rail:#161513;
+  --sand:#3a352b; --red:#F08A72;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--sans);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0;font-weight:400}
+.serif{font-family:var(--serif)}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.view{flex:1;min-height:0;display:none;padding:24px 32px;overflow:hidden}
+.view.on{display:flex}
+.top{position:absolute;top:16px;right:24px;display:flex;gap:10px;z-index:5}
+.chip{width:44px;height:44px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.chip:active{transform:scale(.94)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* TODAY */
+#today{gap:32px}
+.clockcol{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.greet{font-size:20px;color:var(--muted);margin-bottom:2px}
+.clock{font:500 122px/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock .ampm{font-size:36px;color:var(--muted);margin-left:10px}
+.date{font-size:25px;margin-top:10px}
+.sec{display:flex;align-items:baseline;gap:12px;margin:20px 0 10px}
+.sec small{color:var(--muted);font-size:14px}
+.ondeck{display:flex;flex-direction:column;gap:9px;max-width:500px}
+.od{display:flex;align-items:center;gap:13px;font-size:17px}
+.od .dot{width:9px;height:9px;border-radius:50%;background:var(--sky);flex:none}
+.od .dot.exam{background:var(--terra)}
+.od .when{margin-left:auto;font-size:15px;color:var(--muted);white-space:nowrap}
+.od .when.soon{color:var(--red);font-weight:700}
+.wx{width:290px;flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column}
+.wx .loc{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:15px}
+.wx .now{display:flex;align-items:center;gap:10px;margin-top:8px}
+.wx .temp{font:500 74px/.9 var(--serif);font-variant-numeric:tabular-nums}
+.wx .ico{font-size:50px;line-height:1}
+.wx .cond{font-size:18px;margin-top:2px}
+.wx .feels{font-size:14px;color:var(--muted);margin-top:3px}
+.wx .days{margin-top:auto;display:flex;justify-content:space-between;gap:6px;padding-top:16px;border-top:1px solid var(--line)}
+.wx .d{text-align:center;flex:1}
+.wx .d .dn{font-size:13px;color:var(--muted);font-weight:600}
+.wx .d .de{font-size:25px;margin:4px 0}
+.wx .d .dt{font-size:14px;font-variant-numeric:tabular-nums}
+.wx .d .dt b{font-weight:700}.wx .d .dt span{color:var(--muted)}
+
+/* FORMULA */
+#formula{flex-direction:column;gap:14px}
+.cd{background:var(--terra);color:#fff;border-radius:22px;padding:16px 26px;display:flex;align-items:center;gap:24px;flex:none}
+.cd .num{font:500 72px/.85 var(--serif);font-variant-numeric:tabular-nums}
+.cd .lab{display:flex;flex-direction:column;gap:2px}
+.cd .lab .ev{font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.cd .lab b{font-size:21px;font-weight:700}
+.cd .lab small{font-size:14px;opacity:.9}
+.cd .ov{margin-left:auto;text-align:right}
+.cd .ov b{font:500 52px/.9 var(--serif)}
+.cd .ov small{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.sysgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px 18px}
+.sb{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.sb .t{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.sb .t b{font-weight:700;font-variant-numeric:tabular-nums}
+.sb .t span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb .bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.sb .bar i{display:block;height:100%;border-radius:999px}
+
+/* WEEK GRID */
+#week{flex-direction:column;gap:12px}
+#week .wkhead{display:flex;align-items:baseline;gap:12px}
+#week .wkhead .eyebrow{font-size:13px}
+#week .wkhead small{color:var(--muted);font-size:14px}
+.grid7{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.col.today{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 8%,var(--bg2))}
+.col .ch{text-align:center;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--line)}
+.col .ch .dow{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.col.today .ch .dow{color:var(--terra)}
+.col .ch .dn{font:500 22px/1 var(--serif)}
+.col .evs{display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.ch-item{border-left:3px solid var(--c,var(--muted));background:color-mix(in srgb,var(--c,var(--muted)) 12%,transparent);border-radius:5px;padding:4px 6px;font-size:12px;line-height:1.25}
+.ch-item .tm{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.ch-item b{font-weight:600}
+.col .none{color:var(--muted);opacity:.5;font-size:11px;text-align:center;margin-top:10px}
+
+/* nav */
+.nav{flex:none;height:76px;display:flex;background:var(--rail);border-top:1px solid var(--line)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted)}
+.nav button .i{width:26px;height:26px}
+.nav button span{font-size:13px;font-weight:600}
+.nav button.on{color:var(--terra)}
+.nav button:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="chip" id="themeBtn" aria-label="Toggle theme"><svg class="i" id="themeIco"></svg></button>
+  </div>
+
+  <!-- TODAY -->
+  <section class="view on" id="today">
+    <div class="clockcol">
+      <div class="greet" id="greet">Hey David</div>
+      <div class="clock"><span id="hm">--:--</span><span class="ampm" id="ap"></span></div>
+      <div class="date serif" id="dateline">—</div>
+      <div class="sec"><span class="eyebrow">Assignments coming up</span><small>CH E 445 · other courses post in January</small></div>
+      <div class="ondeck" id="ondeck"></div>
+    </div>
+    <div class="wx" id="wx">
+      <div class="loc"><svg class="i" style="width:16px;height:16px"><use href="#pin"/></svg> Edmonton</div>
+      <div class="now"><span class="ico" id="wxIco">·</span><span class="temp" id="wxTemp">--</span></div>
+      <div class="cond" id="wxCond">loading…</div>
+      <div class="feels" id="wxFeels"></div>
+      <div class="days" id="wxDays"></div>
+    </div>
+  </section>
+
+  <!-- FORMULA -->
+  <section class="view" id="formula">
+    <div class="cd">
+      <div class="num" id="cdNum">—</div>
+      <div class="lab">
+        <span class="ev">UA-27 · Formula SAE Electric</span>
+        <b id="cdTo">days to Michigan</b>
+        <small>Jun 15, 2027 · Michigan Int'l Speedway</small>
+      </div>
+      <div class="ov"><b id="ovNum">52%</b><small>overall build</small></div>
+    </div>
+    <div class="sysgrid" id="sysgrid"></div>
+  </section>
+
+  <!-- WEEK -->
+  <section class="view" id="week">
+    <div class="wkhead"><span class="eyebrow">Week at a glance</span><small id="wkrange"></small></div>
+    <div class="grid7" id="grid7"></div>
+  </section>
+
+  <nav class="nav" id="nav">
+    <button data-v="today" class="on"><svg class="i"><use href="#sun"/></svg><span>Today</span></button>
+    <button data-v="formula"><svg class="i"><use href="#flag"/></svg><span>Formula</span></button>
+    <button data-v="week"><svg class="i"><use href="#cal"/></svg><span>Week</span></button>
+  </nav>
+</div>
+
+<svg style="display:none">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15a8 8 0 1 1-9-11 6 6 0 0 0 9 11z"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L21 9.3l-4.5 4.3L17.6 20 12 16.9 6.4 20l1.1-6.4L3 9.3l6.4-.7z"/></symbol>
+</svg>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const daysTo=s=>Math.round((parse(s)-new Date(new Date().toDateString()))/86400000);
+
+/* theme */
+function applyTheme(){
+  let t=store.get("theme","auto");
+  if(t==="auto"){const h=new Date().getHours();t=(h>=19||h<7)?"dark":"light";}
+  document.documentElement.dataset.theme=t;
+  $("#themeIco").innerHTML=`<use href="#${t==="dark"?"sun":"moon"}"/>`;
+}
+$("#themeBtn").onclick=()=>{const c=document.documentElement.dataset.theme;store.set("theme",c==="dark"?"light":"dark");applyTheme();};
+applyTheme();
+
+/* clock */
+function tick(){
+  const n=new Date();let h=n.getHours();const m=n.getMinutes();
+  const ap=h>=12?"PM":"AM";let h12=h%12;if(h12===0)h12=12;
+  $("#hm").textContent=h12+":"+String(m).padStart(2,"0");$("#ap").textContent=ap;
+  $("#dateline").textContent=n.toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric"});
+  $("#greet").textContent=h<12?"Good morning, David":h<17?"Good afternoon, David":"Good evening, David";
+}
+tick();setInterval(tick,10000);
+
+/* assignments (real — CH E 445, from Canvas + syllabus) */
+const assigns=[
+  {t:"CH E 445 · Assignment 1", d:"2027-01-15"},
+  {t:"CH E 445 · Assignment 2", d:"2027-01-22"},
+  {t:"CH E 445 · Assignment 3", d:"2027-01-29"},
+  {t:"CH E 445 · Midterm 1", d:"2027-02-03", exam:true},
+];
+$("#ondeck").innerHTML=assigns.map(o=>{
+  const n=daysTo(o.d),dt=parse(o.d),when=MON[dt.getMonth()]+" "+dt.getDate();
+  const soon=n<=10;
+  return `<div class="od"><span class="dot ${o.exam?"exam":""}"></span><span>${o.t}</span>
+    <span class="when ${soon?"soon":""}">${when}${n>=0?` · ${n}d`:""}</span></div>`;
+}).join("");
+
+/* weather */
+const WMO={0:["☀️","Clear"],1:["🌤️","Mostly clear"],2:["⛅","Partly cloudy"],3:["☁️","Overcast"],45:["🌫️","Fog"],48:["🌫️","Rime fog"],51:["🌦️","Light drizzle"],53:["🌦️","Drizzle"],55:["🌧️","Drizzle"],61:["🌧️","Light rain"],63:["🌧️","Rain"],65:["🌧️","Heavy rain"],66:["🌧️","Freezing rain"],67:["🌧️","Freezing rain"],71:["🌨️","Light snow"],73:["🌨️","Snow"],75:["❄️","Heavy snow"],77:["🌨️","Snow grains"],80:["🌦️","Showers"],81:["🌧️","Showers"],82:["⛈️","Heavy showers"],85:["🌨️","Snow showers"],86:["❄️","Snow showers"],95:["⛈️","Thunderstorm"],96:["⛈️","Storm + hail"],99:["⛈️","Storm + hail"]};
+function wmo(c){return WMO[c]||["·","—"]}
+async function loadWx(){
+  try{
+    const u="https://api.open-meteo.com/v1/forecast?latitude=53.5461&longitude=-113.4938&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=America%2FEdmonton&forecast_days=4";
+    const r=await fetch(u);const j=await r.json();const cw=wmo(j.current.weather_code);
+    $("#wxIco").textContent=cw[0];$("#wxTemp").textContent=Math.round(j.current.temperature_2m)+"°";
+    $("#wxCond").textContent=cw[1];$("#wxFeels").textContent="Feels "+Math.round(j.current.apparent_temperature)+"°";
+    const names=j.daily.time.map(d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{weekday:"short"}));
+    $("#wxDays").innerHTML=j.daily.time.slice(1,4).map((d,i)=>{const k=i+1,w=wmo(j.daily.weather_code[k]);
+      return `<div class="d"><div class="dn">${names[k]}</div><div class="de">${w[0]}</div><div class="dt"><b>${Math.round(j.daily.temperature_2m_max[k])}°</b> <span>${Math.round(j.daily.temperature_2m_min[k])}°</span></div></div>`}).join("");
+  }catch(e){$("#wxTemp").textContent="--";$("#wxCond").textContent="Weather offline";}
+}
+loadWx();setInterval(loadWx,900000);
+
+/* Formula countdown + build progress (real, from UA-27 Gantt) */
+function countdown(){
+  const days=daysTo("2027-06-15");
+  $("#cdNum").textContent=days>0?days:"🏁";
+  $("#cdTo").textContent=days>0?"days to Michigan":"It's comp week";
+}
+countdown();setInterval(countdown,3600000);
+const fsae={overall:52,sys:[{s:"Steering",p:78},{s:"Pedals",p:76},{s:"DAQ",p:67},{s:"Tractive Battery",p:62},{s:"Autonomous",p:59},{s:"Chassis",p:55},{s:"Brakes",p:54},{s:"LV Wiring",p:51},{s:"Wheel Assemblies",p:49},{s:"Drivetrain",p:49},{s:"Cooling",p:44},{s:"Suspension",p:42},{s:"HV & Controls",p:42},{s:"Ergonomics",p:42},{s:"Vehicle Dynamics",p:30},{s:"Aerodynamics",p:28}]};
+$("#ovNum").textContent=fsae.overall+"%";
+const scol=p=>p>=66?"var(--sage)":p>=40?"var(--tan)":"var(--terra)";
+$("#sysgrid").innerHTML=fsae.sys.map(x=>`<div class="sb"><div class="t"><span>${x.s}</span><b>${x.p}%</b></div><div class="bar"><i style="width:${x.p}%;background:${scol(x.p)}"></i></div></div>`).join("");
+
+/* WEEK AT A GLANCE — rolling 7 days from today */
+const COLS={formula:"var(--terra)",school:"var(--sky)",guard:"var(--sage)",deadline:"var(--lav)",holiday:"var(--muted)"};
+// recurring Winter-term classes (days: 1=Mon..7=Sun), shown Jan 4 – Apr 9
+const TERM={s:"2027-01-04",e:"2027-04-09"};
+const classMeetings=[
+  {code:"CH E 445",c:"#C2414F",days:[1,3,5],s:"10:00"},{code:"CH E 445",c:"#C2414F",days:[2],s:"13:00"},
+  {code:"CH E 446",c:"#C08B1C",days:[2,4],s:"9:30"},{code:"CH E 446",c:"#C08B1C",days:[1],s:"14:00"},{code:"CH E 446",c:"#C08B1C",days:[5],s:"15:00"},
+  {code:"CH E 464",c:"#6E8F2C",days:[1,3,5],s:"13:00"},{code:"CH E 464",c:"#6E8F2C",days:[3],s:"14:00"},
+  {code:"CH E 522",c:"#4F7CC4",days:[1,3,5],s:"11:00"},{code:"CH E 522",c:"#4F7CC4",days:[2],s:"11:00"},
+  {code:"CME 481",c:"#9A5BB4",days:[4],s:"13:00"},{code:"MEC E 442",c:"#CC4E8E",days:[2],s:"17:00"},
+];
+// dated one-off events
+const weekEvents=[
+  {d:"2026-12-28",type:"holiday",label:"Boxing Day"},{d:"2026-12-28",type:"formula",s:"17:30",label:"General Meeting"},
+  {d:"2026-12-31",type:"formula",label:"Design Freeze"},
+  {d:"2027-01-01",type:"holiday",label:"New Year's Day"},
+  {d:"2027-01-02",type:"formula",s:"10:00",label:"Work Session"},
+  {d:"2027-01-04",type:"school",label:"Term begins"},{d:"2027-01-04",type:"formula",s:"17:30",label:"General Meeting"},
+  {d:"2027-01-06",type:"deadline",label:"Big Data Bowl due"},
+  {d:"2027-01-07",type:"guard",s:"18:00",label:"Guard shift"},
+  {d:"2027-01-08",type:"guard",s:"18:30",label:"Guard shift"},
+  {d:"2027-01-09",type:"formula",s:"10:00",label:"Work Session"},
+  {d:"2027-01-11",type:"formula",label:"Drawings → mfr"},{d:"2027-01-11",type:"formula",s:"17:30",label:"General Meeting"},
+  {d:"2027-01-12",type:"formula",label:"SES due"},
+  {d:"2027-01-14",type:"guard",s:"18:00",label:"Guard shift"},
+  {d:"2027-01-15",type:"guard",s:"18:30",label:"Guard shift"},{d:"2027-01-15",type:"school",label:"Add/drop ends"},
+  {d:"2027-01-16",type:"formula",s:"10:00",label:"Work Session"},
+];
+const isoDay=dt=>((dt.getDay()+6)%7)+1; // Mon=1..Sun=7
+const t12=hm=>{let[h,m]=hm.split(":").map(Number);const ap=h>=12?"p":"a";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+ap};
+const isoStr=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+function buildWeek(){
+  const base=new Date(new Date().toDateString());
+  const cols=[];
+  for(let i=0;i<7;i++){
+    const dt=new Date(base);dt.setDate(base.getDate()+i);
+    const ds=isoStr(dt),id=isoDay(dt);
+    let items=[];
+    if(ds>=TERM.s&&ds<=TERM.e) classMeetings.filter(c=>c.days.includes(id)).forEach(c=>items.push({s:c.s,label:c.code,c:c.c}));
+    weekEvents.filter(e=>e.d===ds).forEach(e=>items.push({s:e.s||"",label:e.label,c:COLS[e.type]}));
+    items.sort((a,b)=>(a.s||"zz").localeCompare(b.s||"zz"));
+    cols.push({dt,today:i===0,items});
+  }
+  const last=cols[6].dt;
+  $("#wkrange").textContent=`${MON[base.getMonth()]} ${base.getDate()} – ${MON[last.getMonth()]} ${last.getDate()}`;
+  $("#grid7").innerHTML=cols.map(col=>`<div class="col ${col.today?"today":""}">
+    <div class="ch"><div class="dow">${DOW[col.dt.getDay()]}</div><div class="dn">${col.dt.getDate()}</div></div>
+    <div class="evs">${col.items.length?col.items.map(x=>`<div class="ch-item" style="--c:${x.c}">${x.s?`<span class="tm">${t12(x.s)}</span>`:""}<b>${x.label}</b></div>`).join(""):`<div class="none">—</div>`}</div>
+  </div>`).join("");
+}
+buildWeek();setInterval(buildWeek,3600000);
+
+/* nav */
+$$("#nav button").forEach(b=>b.onclick=()=>{
+  $$("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  $$(".view").forEach(v=>v.classList.remove("on"));$("#"+b.dataset.v).classList.add("on");
+});
+</script>
+</body>
+</html>
